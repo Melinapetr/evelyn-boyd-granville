@@ -173,20 +173,24 @@
             <p>Ihr Weg führte sie direkt weiter an die Elite-Universität Yale. Im Fachbereich Mathematik vertiefte sie ihr Wissen und promovierte im Jahr 1949. Mit diesem Doktorgrad schrieb sie nationale Geschichte: Sie war erst die zweite afroamerikanische Frau in der Geschichte der Vereinigten Staaten, die jemals einen Doktortitel (Ph.D.) in Mathematik erlangte.</p>
         </section>
 
-        <div class="image-container">
-            <div class="image-card">
-                <img src="https://mathshistory.st-andrews.ac.uk/Biographies/Granville/Granville_3.jpeg" alt="Evelyn Boyd Granville">
-                <p>Evelyn Boyd Granville. <em>Quelle: <a href="https://mathshistory.st-andrews.ac.uk/Biographies/Granville/" target="_blank">MacTutor History of Mathematics</a></em></p>
+        <section>
+            <h2>Fotos ihrer Erfolge</h2>
+            <p>Hier siehst du einige wichtige Meilensteine und Stationen aus ihrem beeindruckenden Leben als Mathematikerin und Pionierin:</p>
+            <div class="image-container">
+                <div class="image-card">
+                    <img src="https://mathshistory.st-andrews.ac.uk/Biographies/Granville/Granville_3.jpeg" alt="Evelyn Boyd Granville" onclick="openModal(this)">
+                    <p>Evelyn Boyd Granville. <em>Klicke zum Vergrößern!</em></p>
+                </div>
+                <div class="image-card">
+                    <img src="https://commons.wikimedia.org/wiki/Special:Redirect/file/IBM_704_mainframe.gif" alt="IBM 704 Computer" onclick="openModal(this)">
+                    <p>IBM 704 Großrechner. <em>Klicke zum Vergrößern!</em></p>
+                </div>
+                <div class="image-card">
+                    <img src="https://commons.wikimedia.org/wiki/Special:Redirect/file/Old_Campus%2C_Yale_University_%282%29.jpg" alt="Yale University" onclick="openModal(this)">
+                    <p>Yale University. <em>Klicke zum Vergrößern!</em></p>
+                </div>
             </div>
-            <div class="image-card">
-                <img src="https://commons.wikimedia.org/wiki/Special:Redirect/file/IBM_704_mainframe.gif" alt="IBM 704 Computer">
-                <p>IBM 704 Mainframe-System. <em>Quelle: <a href="https://commons.wikimedia.org/wiki/File:IBM_704_mainframe.gif" target="_blank">Wikimedia Commons</a></em></p>
-            </div>
-            <div class="image-card">
-                <img src="https://commons.wikimedia.org/wiki/Special:Redirect/file/Old_Campus%2C_Yale_University_%282%29.jpg" alt="Yale University">
-                <p>Yale University (Old Campus). <em>Quelle: <a href="https://commons.wikimedia.org/wiki/File:Old_Campus,_Yale_University_%282%29.jpg" target="_blank">Wikimedia Commons</a></em></p>
-            </div>
-        </div>
+        </section>
 
         <section>
             <h2>Karriere beim National Bureau of Standards & IBM</h2>
@@ -283,6 +287,24 @@
             <h3>Wusstest du schon?</h3>
             <p>Evelyn Boyd Granville programmierte nicht nur Großrechner für die Raumfahrt, sondern verfasste 1973 auch eines der frühen und wegweisenden Lehrbücher über digitale Logik und Computer-Programmierung, um die nächste Generation von Informatikern auszubilden!</p>
         </div>
+
+        <section class="fact-box">
+            <h3>Wissenstest: Evelyn Boyd Granville</h3>
+            <p><strong>1. An welcher Elite-Universität promovierte sie 1949 in Mathematik?</strong></p>
+            <button onclick="checkAnswer(1, 'right')">Yale University</button>
+            <button onclick="checkAnswer(1, 'wrong')">Harvard University</button>
+            <p id="result-1" style="margin-top: 10px; font-weight: bold;"></p>
+
+            <p style="margin-top: 20px;"><strong>2. Bei welchem Unternehmen programmierte sie Großrechner für Satelliten?</strong></p>
+            <button onclick="checkAnswer(2, 'wrong')">Microsoft</button>
+            <button onclick="checkAnswer(2, 'right')">IBM</button>
+            <p id="result-2" style="margin-top: 10px; font-weight: bold;"></p>
+
+            <p style="margin-top: 20px;"><strong>3. An welcher Universität war sie als Professorin tätig?</strong></p>
+            <button onclick="checkAnswer(3, 'right')">California State University, Los Angeles</button>
+            <button onclick="checkAnswer(3, 'wrong')">Stanford University</button>
+            <p id="result-3" style="margin-top: 10px; font-weight: bold;"></p>
+        </section>
     </main>
 
     <div id="imageModal" class="modal" onclick="closeModal()">
@@ -292,6 +314,20 @@
     </div>
 
     <script>
+        function checkAnswer(questionNum, status) {
+            const resultElement = document.getElementById('result-' + questionNum);
+            if (status === 'right') {
+                resultElement.textContent = 'Richtig! Sehr gut gemacht.';
+                resultElement.style.color = '#2e7d32';
+            } else {
+                resultElement.textContent = 'Leider falsch. Versuch es noch einmal!';
+                resultElement.style.color = '#c62828';
+            }
+            setTimeout(() => {
+                resultElement.textContent = '';
+            }, 3000);
+        }
+
         function openModal(img) {
             const modal = document.getElementById('imageModal');
             const modalImg = document.getElementById('modalImg');
