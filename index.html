@@ -116,6 +116,61 @@
             font-style: italic;
             color: #334e68;
         }
+        .flip-container {
+            display: flex;
+            gap: 1.5rem;
+            justify-content: center;
+            margin: 2.5rem 0;
+            flex-wrap: wrap;
+        }
+        .flip-card {
+            background-color: transparent;
+            width: 260px;
+            height: 180px;
+            perspective: 1000px;
+            cursor: pointer;
+        }
+        .flip-card-inner {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            text-align: center;
+            transition: transform 0.6s;
+            transform-style: preserve-3d;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+            border-radius: 8px;
+        }
+        .flip-card.flipped .flip-card-inner {
+            transform: rotateY(180deg);
+        }
+        .flip-card-front, .flip-card-back {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            backface-visibility: hidden;
+            border-radius: 8px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 1rem;
+            box-sizing: border-box;
+        }
+        .flip-card-front {
+            background-color: var(--card-bg);
+            color: var(--dark-blue);
+            border: 2px solid var(--gold);
+        }
+        .flip-card-back {
+            background-color: var(--dark-blue);
+            color: var(--cream);
+            transform: rotateY(180deg);
+            border: 2px solid var(--gold);
+        }
+        .flip-card-back h3 {
+            color: var(--gold);
+            margin-top: 0;
+        }
         .timeline { 
             border-left: 2px solid var(--gold); 
             padding-left: 25px; 
@@ -196,6 +251,49 @@
             <h2>Karriere beim National Bureau of Standards & IBM</h2>
             <p>Bevor sie die Computerwelt revolutionierte, arbeitete sie von 1950 bis 1955 als Mathematikerin beim National Bureau of Standards (NBS). Dort widmete sie sich der numerischen Analyse und mathematischen Physik. Im Jahr 1956 wagte sie den Schritt in die freie Wirtschaft und trat in das aufstrebende Technologieunternehmen IBM ein.</p>
             <p>Bei IBM betrat sie absolutes Neuland. Sie programmierte die legendären Großrechner IBM 650 und IBM 704. Ihre Aufgabe war es, hochkomplexe Algorithmen zu schreiben, mit denen die Flugbahnen von Satelliten und Raumfahrzeugen extrem präzise berechnet werden konnten.</p>
+        </section>
+
+        <section>
+            <h2>Interaktive Fakten-Karten</h2>
+            <p>Klicke auf eine Karte, um mehr über ihre verborgenen Talente und Meilensteine zu erfahren:</p>
+            <div class="flip-container">
+                <div class="flip-card" onclick="this.classList.toggle('flipped')">
+                    <div class="flip-card-inner">
+                        <div class="flip-card-front">
+                            <h3>Autorin</h3>
+                            <p>Klicke zum Umdrehen!</p>
+                        </div>
+                        <div class="flip-card-back">
+                            <h3>Fachbuchautorin</h3>
+                            <p>Sie verfasste 1973 ein wegweisendes Lehrbuch über digitale Logik und Computer-Programmierung.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="flip-card" onclick="this.classList.toggle('flipped')">
+                    <div class="flip-card-inner">
+                        <div class="flip-card-front">
+                            <h3>Professorin</h3>
+                            <p>Klicke zum Umdrehen!</p>
+                        </div>
+                        <div class="flip-card-back">
+                            <h3>Leidenschaftliche Lehre</h3>
+                            <p>Von 1967 bis 1988 lehrte sie als Professorin an der California State University und mentorierte junge Talente.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="flip-card" onclick="this.classList.toggle('flipped')">
+                    <div class="flip-card-inner">
+                        <div class="flip-card-front">
+                            <h3>Pionierin</h3>
+                            <p>Klicke zum Umdrehen!</p>
+                        </div>
+                        <div class="flip-card-back">
+                            <h3>Historischer Meilenstein</h3>
+                            <p>Sie war erst die zweite afroamerikanische Frau in den USA mit einem Doktortitel in Mathematik.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
         </section>
 
         <section style="background-color: var(--card-bg); padding: 2.5rem; border-radius: 8px; border: 2px solid var(--gold); margin: 3rem 0;">
